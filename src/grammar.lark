@@ -1,0 +1,16 @@
+start: declaration* value
+declaration: "var" NAME value ";"
+
+?value: NUMBER          -> number
+      | array
+      | "!{" NAME "}"   -> reference
+
+array: "[" value ("," value)* "]"
+
+NUMBER: /\d*\.\d+/
+NAME: /[_A-Z][_a-zA-Z0-9]*/
+
+%import common.WS
+%ignore WS
+%ignore /--[^\r\n]*/
+%ignore /<#[\s\S]*?#>/

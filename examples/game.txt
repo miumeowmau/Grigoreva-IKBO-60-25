@@ -1,0 +1,6 @@
+-- Музыка, эффекты и яркость
+var Music 0.8;
+var Effects .5;
+var Brightness 0.9;
+
+[!{Music}, !{Effects}, !{Brightness}]
