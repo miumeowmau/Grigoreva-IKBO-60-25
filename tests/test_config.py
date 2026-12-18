@@ -102,3 +102,11 @@ class CommandTests(unittest.TestCase):
         self.assertEqual(result.stdout, "")
         message = "Синтаксическая ошибка: строка 2, столбец 7"
         self.assertIn(message, result.stderr)
+
+    def test_var_separator(self):
+        """После var нужен пробельный символ перед именем."""
+        for text in ("varA .5; !{A}", "var_x1 .5; !{_x1}"):
+            result = run_program(text)
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("Синтаксическая ошибка", result.stderr)
+        self.assertEqual(parse_config("var\tA .5; !{A}"), ".5")
